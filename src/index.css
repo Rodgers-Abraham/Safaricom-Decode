@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Press Start 2P", monospace;
+  --font-body: "VT323", monospace;
+  --font-label: "VT323", monospace;
+
+  --color-surface-container: #111111;
+  --color-surface-container-highest: #222222;
+  --color-tertiary-fixed-dim: #ff00ff;
+  --color-on-secondary: #00ffff;
+  --color-inverse-primary: #ff00ff;
+  --color-surface-dim: #0a0a0a;
+  --color-primary-container: #00ffff;
+  --color-on-primary: #000000;
+  --color-on-tertiary-container: #ff00ff;
+  --color-outline-variant: #333333;
+  --color-inverse-on-surface: #00ffff;
+  --color-on-background: #00ffff;
+  --color-on-tertiary-fixed-variant: #ff00ff;
+  --color-on-secondary-container: #00ffff;
+  --color-on-primary-container: #000000;
+  --color-surface: #000000;
+  --color-error: #ff0000;
+  --color-surface-container-low: #050505;
+  --color-background: #000000;
+  --color-inverse-surface: #00ffff;
+  --color-surface-container-lowest: #000000;
+  --color-primary: #00ffff;
+  --color-primary-fixed: #00ffff;
+  --color-on-error-container: #ff0000;
+  --color-tertiary-container: #ff00ff;
+  --color-surface-tint: #00ffff;
+  --color-on-secondary-fixed: #00ffff;
+  --color-on-tertiary: #000000;
+  --color-primary-fixed-dim: #00ffff;
+  --color-secondary-fixed-dim: #ff00ff;
+  --color-on-tertiary-fixed: #000000;
+  --color-error-container: #ff0000;
+  --color-on-surface-variant: #ff00ff;
+  --color-tertiary-fixed: #ff00ff;
+  --color-on-surface: #00ffff;
+  --color-on-error: #000000;
+  --color-outline: #00ffff;
+  --color-on-secondary-fixed-variant: #ff00ff;
+  --color-surface-container-high: #1a1a1a;
+  --color-surface-bright: #000000;
+  --color-secondary-fixed: #00ffff;
+  --color-surface-variant: #111111;
+  --color-on-primary-fixed-variant: #00ffff;
+  --color-on-primary-fixed: #000000;
+  --color-tertiary: #ff00ff;
+  --color-secondary-container: #000000;
+  --color-secondary: #ff00ff;
+}
+
+body {
+  font-family: var(--font-body);
+  min-height: max(884px, 100dvh);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  text-shadow: 1px 0px 2px rgba(0,255,255,0.8), -1px 0px 2px rgba(255,0,255,0.8);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  text-shadow: 2px 0px 0px rgba(255,0,255,0.8), -2px 0px 0px rgba(0,255,255,0.8);
+}
+
+/* Hide scrollbar for horizontal scrolling containers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer utilities {
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-background);
+  }
+
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00ff;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+  }
+
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 #00ffff;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+  }
+
+  .scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .static-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(11px, 9999px, 86px, 0); transform: skew(0.8deg); }
+  5% { clip: rect(65px, 9999px, 16px, 0); transform: skew(0.1deg); }
+  10% { clip: rect(79px, 9999px, 4px, 0); transform: skew(0.6deg); }
+  15% { clip: rect(56px, 9999px, 13px, 0); transform: skew(0.2deg); }
+  20% { clip: rect(3px, 9999px, 88px, 0); transform: skew(0.4deg); }
+  25% { clip: rect(42px, 9999px, 31px, 0); transform: skew(0.9deg); }
+  30% { clip: rect(62px, 9999px, 73px, 0); transform: skew(0.5deg); }
+  35% { clip: rect(24px, 9999px, 55px, 0); transform: skew(0.7deg); }
+  40% { clip: rect(88px, 9999px, 22px, 0); transform: skew(0.3deg); }
+  45% { clip: rect(15px, 9999px, 67px, 0); transform: skew(0.8deg); }
+  50% { clip: rect(73px, 9999px, 41px, 0); transform: skew(0.1deg); }
+  55% { clip: rect(31px, 9999px, 94px, 0); transform: skew(0.6deg); }
+  60% { clip: rect(9px, 9999px, 5px, 0); transform: skew(0.2deg); }
+  65% { clip: rect(82px, 9999px, 48px, 0); transform: skew(0.4deg); }
+  70% { clip: rect(47px, 9999px, 83px, 0); transform: skew(0.9deg); }
+  75% { clip: rect(18px, 9999px, 36px, 0); transform: skew(0.5deg); }
+  80% { clip: rect(69px, 9999px, 71px, 0); transform: skew(0.7deg); }
+  85% { clip: rect(35px, 9999px, 19px, 0); transform: skew(0.3deg); }
+  90% { clip: rect(93px, 9999px, 62px, 0); transform: skew(0.8deg); }
+  95% { clip: rect(5px, 9999px, 98px, 0); transform: skew(0.1deg); }
+  100% { clip: rect(51px, 9999px, 27px, 0); transform: skew(0.6deg); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); transform: skew(0.3deg); }
+  5% { clip: rect(52px, 9999px, 74px, 0); transform: skew(0.8deg); }
+  10% { clip: rect(79px, 9999px, 85px, 0); transform: skew(0.1deg); }
+  15% { clip: rect(75px, 9999px, 5px, 0); transform: skew(0.6deg); }
+  20% { clip: rect(67px, 9999px, 61px, 0); transform: skew(0.2deg); }
+  25% { clip: rect(14px, 9999px, 79px, 0); transform: skew(0.4deg); }
+  30% { clip: rect(1px, 9999px, 14px, 0); transform: skew(0.9deg); }
+  35% { clip: rect(86px, 9999px, 33px, 0); transform: skew(0.5deg); }
+  40% { clip: rect(33px, 9999px, 42px, 0); transform: skew(0.7deg); }
+  45% { clip: rect(98px, 9999px, 91px, 0); transform: skew(0.3deg); }
+  50% { clip: rect(21px, 9999px, 28px, 0); transform: skew(0.8deg); }
+  55% { clip: rect(45px, 9999px, 56px, 0); transform: skew(0.1deg); }
+  60% { clip: rect(89px, 9999px, 12px, 0); transform: skew(0.6deg); }
+  65% { clip: rect(12px, 9999px, 68px, 0); transform: skew(0.2deg); }
+  70% { clip: rect(58px, 9999px, 95px, 0); transform: skew(0.4deg); }
+  75% { clip: rect(37px, 9999px, 49px, 0); transform: skew(0.9deg); }
+  80% { clip: rect(94px, 9999px, 23px, 0); transform: skew(0.5deg); }
+  85% { clip: rect(26px, 9999px, 81px, 0); transform: skew(0.7deg); }
+  90% { clip: rect(71px, 9999px, 3px, 0); transform: skew(0.3deg); }
+  95% { clip: rect(8px, 9999px, 52px, 0); transform: skew(0.8deg); }
+  100% { clip: rect(49px, 9999px, 77px, 0); transform: skew(0.1deg); }
+}
